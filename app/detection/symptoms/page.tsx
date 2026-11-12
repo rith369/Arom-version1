@@ -323,6 +323,7 @@ export default function SymptomCheckPage() {
               view={view}
               saving={saving}
               saveError={saveError}
+              onBack={goBack}
               onAnswer={(questionId, value) => {
                 const answers = { ...view.answers, [questionId]: value };
                 const last = view.index === QUESTIONNAIRES[view.type].questions.length - 1;
@@ -623,6 +624,7 @@ function QuestionView({
   view,
   saving,
   saveError,
+  onBack,
   onAnswer,
   onSubmit,
 }: {
@@ -631,6 +633,7 @@ function QuestionView({
   view: Extract<View, { kind: "questions" }>;
   saving: boolean;
   saveError: boolean;
+  onBack: () => void;
   onAnswer: (questionId: string, value: number) => void;
   onSubmit: () => void;
 }) {
@@ -694,18 +697,28 @@ function QuestionView({
         </div>
       </div>
 
-      {isLast && (
-        <div className="mt-5 space-y-2">
-          {saveError && (
-            <p role="alert" className="text-sm text-arom-danger">
-              {km ? "មិនអាចរក្សាទុកការពិនិត្យរបស់អ្នកបានទេ។ សូមព្យាយាមម្តងទៀត។" : "Your check could not be saved. Please try again."}
-            </p>
-          )}
+      <div className="mt-5 space-y-2.5">
+        {saveError && isLast && (
+          <p role="alert" className="text-sm text-arom-danger">
+            {km ? "មិនអាចរក្សាទុកការពិនិត្យរបស់អ្នកបានទេ។ សូមព្យាយាមម្តងទៀត។" : "Your check could not be saved. Please try again."}
+          </p>
+        )}
+        {isLast && (
           <button type="button" disabled={!allAnswered || saving} onClick={onSubmit} className={primaryButton}>
             {saving ? (km ? "កំពុងរក្សាទុក..." : "Saving...") : km ? "មើលលទ្ធផលរបស់ខ្ញុំ" : "See my result"}
           </button>
-        </div>
-      )}
+        )}
+        <button type="button" onClick={onBack} className={`${secondaryButton} gap-2`}>
+          <ArrowLeft size={16} aria-hidden="true" />
+          {view.index > 0
+            ? km
+              ? "សំណួរមុន"
+              : "Previous question"
+            : km
+              ? "ត្រឡប់ទៅបញ្ជីការពិនិត្យ"
+              : "Back to checks"}
+        </button>
+      </div>
     </div>
   );
 }
@@ -763,6 +776,7 @@ function ResultView({
 }) {
   const { check, journey } = saved;
   const topic = TOPIC[check.type];
+  const Icon = CHECK_ICONS[check.type];
   const professional = check.recommendedPath === "self_help_and_professional" || check.recommendedPath === "professional";
   // WHO-5 guidance: low wellbeing is a reason to check for low mood next.
   const suggestLowMood = check.type === "wellbeing" && check.level !== "none";
@@ -774,24 +788,27 @@ function ResultView({
   return (
     <div className="mt-3 space-y-5 animate-in fade-in duration-200">
       <div className="rounded-3xl border border-arom-border bg-white p-5 shadow-card sm:p-6">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <span className="text-sm font-medium text-ink-muted">
+        <div className="flex flex-col items-center text-center">
+          <span className="flex size-12 items-center justify-center rounded-2xl bg-arom-soft text-arom">
+            <Icon size={22} aria-hidden="true" />
+          </span>
+          <p className="mt-3 text-xs font-medium text-ink-muted sm:text-sm">
             {tx(QUESTIONNAIRES[check.type].name)}
             {reopened && ` · ${formatDay(cambodiaDay(Date.parse(check.createdAt)), km)}`}
-          </span>
-          <span className={`rounded-full px-3 py-1 text-xs font-semibold ${LEVEL_STYLES[check.level]}`}>
+          </p>
+          <span className={`mt-2.5 inline-flex items-center rounded-full px-4 py-1.5 text-sm font-bold tracking-tight sm:text-base ${LEVEL_STYLES[check.level]}`}>
             {tx(LEVEL_LABELS[check.level])}
           </span>
+          <p className="mt-3.5 max-w-md text-base leading-7 text-ink">{tx(LEVEL_MESSAGES[check.level](topic))}</p>
         </div>
-        <p className="mt-3 text-base leading-7 text-ink">{tx(LEVEL_MESSAGES[check.level](topic))}</p>
         {resultNote && (
-          <p className="mt-3 flex items-start gap-2 rounded-2xl bg-arom-wash px-3.5 py-3 text-sm leading-6 text-ink">
+          <p className="mt-4 flex items-start gap-2 rounded-2xl bg-arom-wash px-3.5 py-3 text-sm leading-6 text-ink">
             <Info size={16} className="mt-1 shrink-0 text-arom" aria-hidden="true" />
             <span>{tx(resultNote)}</span>
           </p>
         )}
-        <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
-          <p className="text-xs text-ink-muted">
+        <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-arom-border/60 pt-3.5">
+          <p className="text-xs font-medium text-ink-muted">
             {km ? `ពិន្ទុ ${check.score} នៃ ${check.maxScore}` : `Score ${check.score} of ${check.maxScore}`}
             {QUESTIONNAIRES[check.type].higherIsBetter && (km ? "។ ពិន្ទុកាន់តែខ្ពស់ កាន់តែល្អ។" : ". Higher is better.")}
           </p>

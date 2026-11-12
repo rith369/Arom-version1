@@ -1,5 +1,24 @@
 # AROM: Change Report
 
+## 12 Nov 2026: Clinical Instrument Names Shown on All Symptom Checks
+
+Commit `da6d09f`. No migration.
+
+**Why.** Both users and therapists benefit from seeing the exact clinical questionnaire name next to each symptom check title, and the extra "higher score is better" note on the Wellbeing label was unnecessary clutter.
+
+**What changed for users:**
+- **Every symptom check now displays its clinical instrument name in parentheses:** `Low mood (PHQ-9)`, `Anxiety (GAD-7)`, `Stress (PSS-10)`, `Personal burnout (CBI)`, `Wellbeing (WHO-5)`, `Loneliness (UCLA-3)`, `General distress (K-10)`, `Trauma (PCL-5)`, `Trauma short check (PC-PTSD-5)`, `Work burnout (CBI)`, and `Body symptoms (PHQ-15)`.
+- **Centered, prominent result badge on the symptom check result card:** the check icon, title, sign level badge (`សញ្ញាខ្លះៗ (Some signs)`), and result summary are now centered in the result card with a larger pill badge and a clean divider above the score footer so users can spot their result immediately.
+- **Full Khmer translations for all 11 symptom checks:** `Stress (PSS-10)`, `Personal burnout (CBI)`, `Work burnout (CBI)`, `Body symptoms (PHQ-15)`, `Wellbeing (WHO-5)`, `Loneliness (UCLA-3)`, and `Trauma (PCL-5)` now have full Khmer questions, intros, prompts, and answer options (`khmerReady: true`), so all 11 checks are available when the app is in Khmer.
+- **Explicit Previous Question / Back button below the question card:** added a clear bottom button (`Previous question` / `សំណួរមុន`, or `Back to checks` / `ត្រឡប់ទៅបញ្ជីការពិនិត្យ` on question 1) directly under the question card so users can easily step back without hunting for the top arrow.
+
+**What changed for the team:**
+- **`lib/symptom-checks.ts` and `app/pro/_data/clients.ts`:** unified `QUESTIONNAIRES[type].name` and `SYMPTOM_TYPE_LABELS[type]` so both user and professional views display the same instrument names, and simplified `wellbeing` to `Wellbeing (WHO-5)`.
+
+**What to re-test:**
+1. Open `/detection/symptoms` in English and Khmer and verify that each check card, question header, and past result shows the instrument code in parentheses.
+2. Open a therapist client file (`/pro/clients/<id>`) and session prepare view (`/pro/bookings/<id>`) and verify shared symptom checks show the updated labels, with Wellbeing shown as `Wellbeing (WHO-5)`.
+
 ## 06 Nov 2026: Low Risk Security Fixes
 
 Commit `e717b65`. Migration `20261106000200_low_risk_fixes.sql` applied and checked on 6 Nov 2026.

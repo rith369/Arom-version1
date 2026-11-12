@@ -133,14 +133,13 @@ export type SharedByClient = {
 
 export const SYMPTOM_TYPE_LABELS: Record<SymptomCheckType, { en: string; km: string }> = {
   general: { en: 'General wellbeing', km: 'សុខុមាលភាពទូទៅ' },
-  depression: { en: 'Low mood', km: 'អារម្មណ៍ធ្លាក់ចុះ' },
-  anxiety: { en: 'Anxiety', km: 'ការថប់បារម្ភ' },
-  stress: { en: 'Stress', km: 'ភាពតានតឹង' },
+  depression: { en: 'Low mood (PHQ-9)', km: 'អារម្មណ៍ធ្លាក់ចុះ (PHQ-9)' },
+  anxiety: { en: 'Anxiety (GAD-7)', km: 'ការថប់បារម្ភ (GAD-7)' },
+  stress: { en: 'Stress (PSS-10)', km: 'ភាពតានតឹង (PSS-10)' },
   sleep: { en: 'Sleep', km: 'ការគេង' },
-  burnout: { en: 'Burnout', km: 'ភាពអស់កម្លាំង' },
-  // WHO-5: the only check where a higher score is better.
-  wellbeing: { en: 'Wellbeing (higher score is better)', km: 'សុខុមាលភាព (ពិន្ទុខ្ពស់ កាន់តែល្អ)' },
-  loneliness: { en: 'Loneliness', km: 'ភាពឯកោ' },
+  burnout: { en: 'Personal burnout (CBI)', km: 'ភាពអស់កម្លាំងផ្ទាល់ខ្លួន (CBI)' },
+  wellbeing: { en: 'Wellbeing (WHO-5)', km: 'សុខុមាលភាព (WHO-5)' },
+  loneliness: { en: 'Loneliness (UCLA-3)', km: 'ភាពឯកោ (UCLA-3)' },
   trauma: { en: 'Trauma (PCL-5)', km: 'របួសផ្លូវចិត្ត (PCL-5)' },
   distress: { en: 'General distress (K-10)', km: 'បញ្ហាផ្លូវចិត្តទូទៅ (K-10)' },
   trauma_screen: { en: 'Trauma short check (PC-PTSD-5)', km: 'ការពិនិត្យខ្លីអំពីរបួសផ្លូវចិត្ត (PC-PTSD-5)' },
