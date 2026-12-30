@@ -2,7 +2,7 @@
 
 ## 30 Dec 2026: Security Audit Fix for es-toolkit and GitHub Actions Node 24 Update
 
-Commit `pending`. No migration.
+Commit `5cafbea`. No migration.
 
 **Why.** The weekly scheduled GitHub Actions security check caught a newly published high severity advisory (`GHSA-mc5p-3gj7-h877`) in `es-toolkit` (`1.52.0`, pulled in by `recharts`), and GitHub Actions runners warned that `actions/checkout@v4` and `actions/setup-node@v4` target deprecated Node.js 20.
 
