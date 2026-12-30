@@ -1,5 +1,24 @@
 # AROM: Change Report
 
+## 30 Dec 2026: Security Audit Fix for es-toolkit and GitHub Actions Node 24 Update
+
+Commit `pending`. No migration.
+
+**Why.** The weekly scheduled GitHub Actions security check caught a newly published high severity advisory (`GHSA-mc5p-3gj7-h877`) in `es-toolkit` (`1.52.0`, pulled in by `recharts`), and GitHub Actions runners warned that `actions/checkout@v4` and `actions/setup-node@v4` target deprecated Node.js 20.
+
+**What changed for users:**
+- **Nothing visible for members, therapists, or admins.**
+
+**What changed for the team:**
+- **`package-lock.json`:** updated `es-toolkit` to `1.54.0` (patched release `>= 1.53.1`) via `npm audit fix` so `npm audit --omit=dev --audit-level=high` passes with zero vulnerabilities.
+- **`.github/workflows/security.yml`:** upgraded `actions/checkout` and `actions/setup-node` from `@v4` to `@v7` so workflow actions run natively on Node.js 24 without runner deprecation warnings.
+- **Checks:** `npm audit --omit=dev --audit-level=high` found 0 vulnerabilities, `npx next typegen` and `npx tsc --noEmit` passed, and `npm run test:security` passed all 180 checks.
+
+**What to re-test:**
+1. Run `npm audit --omit=dev --audit-level=high` locally and confirm 0 vulnerabilities are reported.
+2. Run `npm run test:security` and `npx tsc --noEmit` locally and confirm all checks pass.
+3. After pushing to `main`, check the Security workflow tab on GitHub Actions and verify both the job passes and the Node.js 20 warning annotation is gone.
+
 ## 12 Nov 2026: Clinical Instrument Names Shown on All Symptom Checks
 
 Commit `da6d09f`. No migration.
